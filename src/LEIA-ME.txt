@@ -1,0 +1,108 @@
+UCS  |  Cidade Universitária de Caxias do Sul, RS
+Maquete de estudo · Campus, Hospital Geral e setor CETEC–Bloco S
+
+Comece por UCS-3D.html
+Abra o arquivo em um navegador com WebGL 2. O modelo funciona offline.
+A maquete abre com as copas esquemáticas. Para ocultá-las, clique na árvore.
+Em Esqueleto, o contorno das áreas arborizadas substitui as copas.
+Em Altitude, as cores representam as cotas do terreno.
+Arraste para girar, use a roda para ampliar e arraste com o botão direito para deslocar. Clique para fixar
+uma leitura e clique novamente para soltar. Em Altitude, o clique consulta
+o solo, inclusive nas projeções dos blocos. A barra de escala corresponde
+ao plano da tela. Para medir em planta, use a vista de cima.
+
+Arquivos
+• UCS.blend contém os objetos editáveis, em nove coleções, para Blender 4.3 ou superior.
+• UCS.glb inclui 66 volumes e as superfícies organizadas por tema.
+  Os nomes aparecem em name_pt e as alturas estimadas, em height.
+• UCS-esqueleto.dxf contém linhas 3D georreferenciadas das edificações,
+  do sistema viário, dos lagos e das áreas esportivas, além das curvas de
+  nível de 5 m. Para abrir em CAD, enquadre todas as entidades.
+• implantacao.geojson usa WGS 84, na ordem longitude, latitude.
+• altitudes.csv contém 417 amostras originais de FABDEM dentro do limite.
+  O arquivo usa ponto decimal. As duas colunas finais são posições locais do GLB.
+• As imagens PNG mostram o modelo em três vistas gerais e quatro detalhes.
+
+Detalhes da revisão
+A camada Satélite do Google Maps não carregou na sessão de revisão.
+Os detalhes adicionais usam Esri World Imagery como referência visual,
+com imagens no nível 19 de zoom. Nenhuma fotografia aérea está embutida.
+A data de aquisição e o fornecedor de cada imagem não foram confirmados.
+Pode haver diferenças entre as épocas das imagens e a situação atual.
+A geometria e o número de elementos repetidos são ilustrativos.
+
+• Praça central e Convivência — espelho de água, piso radial, degraus
+  curvos, cobertura de tendas e telhado elevado. Passagens entre os blocos
+  aparecem com apoios simplificados. Alturas e formas são estimadas.
+• Setor esportivo — revisão da pista, do campo e das quadras. Margens
+  dos lagos ajustadas, com plataforma e píer. As cotas da água representam
+  aproximações locais. As linhas da pista não indicam número oficial de raias.
+• Hospital — contornos dos pavilhões, reentrância da ala principal
+  e volume de ligação lateral. Ao sul foram revistos o CETEC e os blocos B e S.
+• Arborização — as áreas são aproximadas e as copas são distribuídas
+  de forma ilustrativa. Não representam um inventário de árvores.
+  Marcas de vagas e travessias são indicações gráficas de circulação.
+• O DXF contém os contornos 3D principais, incluindo os bosques, as
+  passarelas, a praça, os degraus e o píer. As copas individuais, as tendas
+  e os demais detalhes volumétricos ficam no Blender, no GLB e no HTML.
+
+Limite e precisão
+A maquete detalhada cobre 35,4 ha.
+Ao sul, a extensão acompanha a Rua Francisco Getúlio Vargas, o contorno
+do Bloco S e a Rua Quirino Bocaiúva até a rotatória da Rua Osmar Alves
+da Rosa. Inclui CETEC, Bloco B, Galpão Crioulo, Bloco A e Bloco Anatômico.
+A capela é um ponto aproximado, pois não há contorno claro nas referências.
+
+A oeste, o Hospital Geral é delimitado pela BR-116, pela Rua João Sabedotti,
+pela Rua Atílio Pieruccini e pela Av. Prof. Antônio Vignoli. A extensão
+inclui a conexão com o campus pela EETCS, pelo Centro Clínico e pelo Bloco L.
+As quadras residenciais e comerciais próximas ficam fora do recorte.
+Os limites são interpretativos. Os nomes das alas e anexos sem identificação
+nas imagens são descritivos e não confirmam o uso dos imóveis.
+
+As três capturas fornecidas foram alinhadas em uma única referência espacial.
+As duas extensões foram ajustadas por feições comuns, incluindo o Bloco H,
+as rotatórias e os blocos C e D, com conferência visual em Esri World Imagery.
+O georreferenciamento do primeiro recorte foi mantido. Ele usa os marcadores
+da UCS, do Bloco 71 e do UCS Teatro consultados no Google Maps. Os três pontos caem
+nas respectivas projeções edificadas. São referências de localização e não
+marcos de levantamento. A geometria pode divergir por vários metros.
+As coberturas simplificadas, as alturas dos blocos, os anexos, as larguras das vias
+e as marcações esportivas são esquemáticos. As alturas dos volumes são
+estimativas em relação à cota central do solo. O esqueleto representa o
+contorno externo dos volumes. Não há projeto estrutural de pilares ou vigas.
+
+Relevo
+O terreno varia de aproximadamente 789 a 836 m. Não há exagero vertical.
+O FABDEM V1-2 estima o solo removendo vieses de vegetação e construções do
+Copernicus GLO-30. A grade de 1 segundo de arco equivale aqui a cerca de
+27 × 31 m. A malha foi interpolada bilinearmente e triangulada. Cada lago
+foi nivelado pela mediana das cotas da sua margem, com transição próxima.
+A resolução não permite reproduzir degraus, taludes finos ou meios-fios.
+As subdivisões da malha não aumentam a precisão dos dados. Este material
+é adequado à visualização geral e não a projetos executivos ou de drenagem.
+As superfícies viárias e esportivas têm pequeno afastamento gráfico do
+terreno. A base inferior da maquete serve apenas à apresentação.
+
+Referência espacial
+Origem local em WGS 84, latitude -29.16163900°, longitude -51.15019696°.
+Unidade em metros. Cota de referência 800 m sobre o geoide EGM2008.
+GLB  |  X para leste, Y para cima, Z para sul. Altitude = 800 + Y.
+BLEND  |  X para leste, Y para norte, Z para cima. Altitude = 800 + Z.
+DXF  |  SIRGAS 2000 / UTM zona 22S (EPSG 31982), X leste e Y norte.
+No DXF o Z já é a altitude em metros, sem deslocamento de 800 m.
+
+Créditos e condições de uso
+Modelo e dados de relevo adaptados sob CC BY-NC-SA 4.0.
+Uso não comercial, com atribuição e compartilhamento pela mesma licença.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+FABDEM V1-2, folha S30W052. Hawker, L., Uhe, P., Paulo, L., Sosa, J.,
+Savage, J., Sampson, C. e Neal, J.
+https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn
+Artigo de referência de Hawker et al. (2022), A 30 m global map of elevation
+with forests and buildings removed, Environmental Research Letters 17, 024016.
+O visualizador usa Three.js, com a licença MIT incluída no HTML.
+
+FABDEM is produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
+2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30

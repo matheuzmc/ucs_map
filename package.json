@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.173.0"
+  },
+  "name": "ucs-detalhada",
+  "private": true,
+  "devDependencies": {
+    "codebase-memory-mcp": "0.13.0"
+  },
+  "scripts": {
+    "index": "node cbm.mjs index",
+    "cbm": "node cbm.mjs",
+    "build": "bash src/pack.sh",
+    "model": "cd src && python cad.py",
+    "check": "cd src && python check.py",
+    "test": "cd src && python test.py"
+  }
+}

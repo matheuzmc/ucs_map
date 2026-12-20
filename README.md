@@ -1,0 +1,24 @@
+# UCS detalhada
+
+Este repositório contém o código da maquete. Os arquivos de uso ficam em `../UCS-detalhada`. O HTML funciona sozinho e exige um navegador com WebGL 2. A cópia publicada no Sites usa esse mesmo HTML como `dist/index.html`.
+
+## Codebase Memory
+
+O projeto usa codebase-memory-mcp 0.13.0 como dependência de desenvolvimento. Ao instalar em outra máquina, use `npm ci` e `npm run index` na pasta deste README. O arquivo `.codex/config.toml` inicia o servidor MCP pelo Node ao abrir o repositório como projeto confiável no Codex. A CLI funciona independentemente dessa integração.
+
+```sh
+npm run index
+node cbm.mjs list_projects
+node cbm.mjs search_graph --project workspace-ucs_map --name-pattern '^switchMode$'
+```
+
+Use o nome devolvido por `list_projects` se o caminho mudar. O índice em `.cache` é local e recriável. Não faz parte do site nem do ZIP. A redução do contexto depende das consultas feitas.
+
+## Construção
+
+1. Use `npm ci` para as dependências JavaScript. Para regenerar a geometria, instale `python -m pip install -r requirements.txt` em ambiente virtual.
+2. Use `npm run model` para recriar a malha, o DXF, os dados geográficos e os metadados do visualizador. A janela de relevo da UCS já está em `src/fabdem-ucs.npy`. Para editar apenas a interface, use os dados já gerados.
+3. Execute `npm run build` e `npm run check`. Para recriar o arquivo editável use `cd src && blender -b --python-exit-code 1 -P blender.py` no Blender 4.3.
+4. Use `npm test` na raiz do repositório para testar a interface offline e atualizar as imagens. O teste usa Chromium em `/usr/bin/chromium`.
+
+O uso dos dados de relevo e do modelo segue a licença CC BY-NC-SA 4.0. Consulte `src/LEIA-ME.txt` para fontes, precisão e créditos.
