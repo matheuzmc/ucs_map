@@ -9,11 +9,17 @@
     "codebase-memory-mcp": "0.13.0"
   },
   "scripts": {
+    "setup": "bash scripts/setup.sh",
     "index": "node cbm.mjs index",
     "cbm": "node cbm.mjs",
     "build": "bash src/pack.sh",
-    "model": "cd src && python cad.py",
-    "check": "cd src && python check.py",
-    "test": "cd src && python test.py"
+    "model": "cd src && ../.venv/bin/python cad.py",
+    "check": "cd src && ../.venv/bin/python check.py",
+    "test": "cd src && ../.venv/bin/python test.py",
+    "blender": "cd src && blender -b -t 4 --python-exit-code 1 -P blender.py"
+  },
+  "allowScripts": {
+    "codebase-memory-mcp": true,
+    "esbuild": true
   }
 }

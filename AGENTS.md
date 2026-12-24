@@ -1,5 +1,14 @@
 # UCS detalhada
 
+## Início de um chat
+
+- Confira `git status -sb`, a revisão atual, `README.md` e `docs/ambiente.md`. Para mudanças no campus, consulte `docs/conferencia-setores.md` e `src/LEIA-ME.txt`.
+- Se a instalação ou a maquete estiver ausente, rode `bash scripts/setup.sh` na raiz. Valide com `npm run check`. O script gera os artefatos em `../UCS-detalhada` e preserva o Blender existente.
+- Mantenha apenas a UCS detalhada. Preserve os acessos cinza, sem caminhos brancos sobrepostos, atalhos de setor ou botão do Maps, salvo nova orientação.
+- **Ao adicionar, trocar ou remover ferramentas**, atualize `scripts/setup.sh`, os manifestos e `docs/ambiente.md` no mesmo commit. Teste em clone limpo e repita a instalação. Registre as decisões e pendências que outro chat precisará conhecer.
+
+## Codebase Memory
+
 Use o índice local do Codebase Memory para encontrar símbolos e consultar trechos pequenos antes de abrir arquivos inteiros. Em sessões sem MCP, use a CLI a partir da pasta deste projeto.
 
 - Liste os projetos com `node cbm.mjs list_projects`.
