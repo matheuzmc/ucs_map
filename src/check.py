@@ -12,7 +12,7 @@ print('altitudes in bounds')
 rows=list(csv.DictReader(open(d/'altitudes.csv')))
 assert all(b.contains(Point(float(x['longitude']),float(x['latitude']))) for x in rows)
 assert len(rows)==455
-from campus import boundary_anterior, boundary, blocks, roads, ramal
+from campus import boundary_anterior, boundary, blocks, roads, ramal, secondary
 assert boundary_anterior.difference(boundary).area<1e-6 and not boundary.interiors
 cfg=json.loads(Path('config.json').read_text())
 assert 38.35<cfg['area']<38.36
@@ -21,6 +21,8 @@ originais=[raw[0]]+[line for line,r in zip(raw[1:],rows) if boundary_anterior.co
  Point(730+float(r['x_leste_m'])/cfg['sx'],536+float(r['z_sul_m'])/cfg['sy']))]
 assert len(originais)==418
 assert hashlib.sha256(b''.join(originais)).hexdigest()=='61513f84a945fd73a75341b52a9b18175a68a8651ba4992a65b5c1b2a4702c13'
+assert secondary.intersection(roads).area<1e-6
+assert secondary.intersection(ramal).area>0
 assert roads.intersects(ramal) and ramal.distance(blocks[71][2])<2
 assert all(boundary.covers(g) and g.disjoint(boundary_anterior) for n,h,g in blocks[69:75])
 assert hashlib.sha256((d/'altitudes.csv').read_bytes()).hexdigest()=='c3eb79251b0173d7aecfd912a77109fdd1c07dc5d6f14e3b344424c145053fb6'
@@ -28,6 +30,9 @@ html=(d/'UCS-3D.html').read_bytes()
 assert all(x not in html for x in [b'id="zones"',b'id="sat"',b'google.com/maps',b'Enquadrar setor'])
 obj=tm.load(d/'UCS.glb',force='scene')
 assert base64.b64encode((d/'UCS.glb').read_bytes()) in (d/'UCS-3D.html').read_bytes()
+assert {'Caminhos','Calcadas'}.isdisjoint(obj.geometry)
+assert {'Acessos','Vias','Passarelas','Travessias','Vagas'} <= set(obj.geometry)
+assert not any(f['properties'].get('nome')=='Percursos a pé' for f in g)
 for k,m in obj.geometry.items():
  if k.startswith('UCS_'):
   m.merge_vertices(merge_norm=True,merge_tex=True)

@@ -5,7 +5,7 @@ surf('Fonte',pool,'#45ABBA',.52)
 surf('Mosaico',radial,'#FFEDD2',.45)
 surf('Vagas',paint,'#f4f4e3',.26)
 surf('Travessias',crossings,'#FEFCF0',.54)
-for g,name in [(plaza,'Praça central'),(pool,'Espelho de água'),(wood,'Vegetação agrupada'),(pier,'Píer sul'),(pier2,'Plataforma'),(track,'Pista de atletismo'),(pitch,'Campo de futebol'),(merge(walks),'Passagens cobertas'),(merge(steps),'Degraus em arco'),(parking,'Estacionamentos'),(paths,'Percursos a pé'),(crossings,'Travessias aproximadas')]:
+for g,name in [(plaza,'Praça central'),(pool,'Espelho de água'),(wood,'Vegetação agrupada'),(pier,'Píer sul'),(pier2,'Plataforma'),(track,'Pista de atletismo'),(pitch,'Campo de futebol'),(merge(walks),'Passagens cobertas'),(merge(steps),'Degraus em arco'),(parking,'Estacionamentos'),(crossings,'Travessias aproximadas')]:
  feature(g.intersection(boundary).simplify(.08),tipo='detalhe',nome=name)
 def slab(g,bottom,top,flat=None):
  parts=[]
@@ -170,7 +170,6 @@ surf('Areia',areia,'#E9D8AE',.19)
 surf('Saibro',saibro,'#C48968',.19)
 surf('Quadra',quadra,'#779697',.19)
 surf('Canteiros',canteiros,'#92B480',.22)
-surf('Calcadas',roads.buffer(3.1).difference(merge([roads,footprints,wet,secondary,parking])),'#DEDCD3',.28)
 surf('EixoGraziotin',strip(east,.72,True).intersection(roads).difference(merge([Point(x,y).buffer(r+w/2) for x,y,r,w in circles])),'#F5E4AC',.5)
 # Cercamento esquemático, redes e balizas. As posições seguem as quadras, não um cadastro.
 grades=[]
@@ -188,7 +187,7 @@ for y in (412,627):
  grades+=slab(box(1093,y-.28,1109,y+.28),2.46,2.63)
 save('Balizas','Balizas',grades,'#FFFDF0')
 for g,n in [(pier3,'Píer do lago menor'),(canteiros,'Canteiros dos estacionamentos'),
-            (arco,'Rua 44 05 27 • trecho norte'),(retorno,'Caminho de retorno pelo bosque'),
+            (arco,'Rua 44 05 27 • trecho norte'),
             (ramal,'Acesso de Grandes Animais'),(patio_vet,'Pátio de Grandes Animais'),
             (Point(1304,538),'Praça do Lago')]:
  feature(g,tipo='detalhe',nome=n)

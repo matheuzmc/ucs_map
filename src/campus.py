@@ -355,7 +355,9 @@ paths=merge([paths,*walks,retorno.buffer(2.5),*[strip(t,w) for t,w in [
  ('-251 411 -229 422 -218 478 -179 492 -138 488 -117 469',4),
  ('-132 452 -116 433 -105 381 -67 365',4),
  ('-51 410 -43 481 30 472',5)]]]).difference(merge([wet,track,footprints])).intersection(boundary)
-secondary=secondary.difference(merge([wet,footprints.buffer(.4)]))
+# A superfície de cada cruzamento pertence à via principal. Os caminhos
+# auxiliares só delimitam clareiras na vegetação, sem piso na maquete.
+secondary=secondary.difference(merge([wet,footprints.buffer(.4),roads]))
 # A quadra de areia é uma só. As duas superfícies contíguas têm tons distintos.
 areia=poly('1234 260 1265 228 1309 281 1278 295 1240 294')
 saibro=box(1236,297,1272,368)

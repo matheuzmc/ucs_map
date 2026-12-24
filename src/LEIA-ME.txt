@@ -11,6 +11,11 @@ uma leitura e clique novamente para soltar. Em Altitude, o clique consulta
 o solo, inclusive nas projeções dos blocos. A barra de escala corresponde
 ao plano da tela. Para medir em planta, use a vista de cima.
 
+Circulação
+As vias e os acessos internos aparecem em cinza. Nos encontros, a via
+principal ocupa a área comum. Os percursos brancos e as bordas de calçada
+foram retirados. As passarelas elevadas e a sinalização foram preservadas.
+
 Arquivos
 • UCS.blend contém os objetos editáveis, em dez coleções, para Blender 4.3 ou superior.
 • UCS.glb inclui 78 volumes e as superfícies organizadas por tema.

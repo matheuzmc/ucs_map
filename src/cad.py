@@ -4,7 +4,7 @@ from pyproj import Transformer
 doc=ezdxf.new('R2010',units=ezdxf.units.M)
 msp=doc.modelspace()
 proj=Transformer.from_crs(4326,31982,always_xy=True)
-for lay,col in [('PERIMETRO',7),('VIAS',8),('ACESSOS',9),('CURVAS_5M',34),('LAGOS',151),('ESPORTE',92),('PATIO',9),('CAMINHOS',9),('BLOCOS',7),('PRACA',32),('PASSARELAS',4),('PIER',34),('BOSQUES',92),('PISCINA',5),('DEGRAUS',42),('TRAVESSIAS',8)]:
+for lay,col in [('PERIMETRO',7),('VIAS',8),('ACESSOS',9),('CURVAS_5M',34),('LAGOS',151),('ESPORTE',92),('PATIO',9),('BLOCOS',7),('PRACA',32),('PASSARELAS',4),('PIER',34),('BOSQUES',92),('PISCINA',5),('DEGRAUS',42),('TRAVESSIAS',8)]:
  doc.layers.add(lay,color=col)
 def utm(p,alt=None):
  xy=np.array([ll(*pt) for pt in p])
@@ -17,7 +17,7 @@ for a,h,g in blocks:
  draw(roof,'BLOCOS')
  draw(utm(np.array(g.exterior.segmentize(10).coords)[:-1]),'BLOCOS')
  for u,b in zip(roof,bot):msp.add_line(u,b,dxfattribs={'layer':'BLOCOS'})
-for shape,lay in [(boundary,'PERIMETRO'),(roads,'VIAS'),(secondary,'ACESSOS'),(paths,'CAMINHOS'),(parking,'PATIO'),(paving,'PATIO'),(sports,'ESPORTE'),(track,'ESPORTE'),(mark,'ESPORTE')]:
+for shape,lay in [(boundary,'PERIMETRO'),(roads,'VIAS'),(secondary,'ACESSOS'),(parking,'PATIO'),(paving,'PATIO'),(sports,'ESPORTE'),(track,'ESPORTE'),(mark,'ESPORTE')]:
  for g in polys(shape.intersection(boundary)):
   for r in [g.exterior,*g.interiors]:
    draw(utm(np.array(r.segmentize(10).coords)[:-1]),lay)

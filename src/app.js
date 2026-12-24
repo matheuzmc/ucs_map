@@ -45,7 +45,7 @@ function switchMode(id){
    obj.material=id===0?obj.original:ghost;obj.castShadow=id===0;obj.children[1].visible=id===1
    obj.children[0].material.opacity=id===1?.98:.75
   }else if(g==='Base')obj.visible=id!==1
-  else if(g!=='Relevo'&&g!=='Lagos'){obj.visible=id===0||['Vias','Acessos'].includes(g)||(id===1&&['Pista','Linhas','Esportes','Passarelas','Pieres','Praca','Fonte','Arquibancada','Mosaico','Convivencia','Tendas','Travessias','Patios','Rotatoria'].includes(g));if(g==='Acessos')obj.material.color.set(id===1?'#94a7a7':'#e1e6e1')}
+  else if(g!=='Relevo'&&g!=='Lagos'){obj.visible=id===0||['Vias','Acessos'].includes(g)||(id===1&&['Pista','Linhas','Esportes','Passarelas','Pieres','Praca','Fonte','Arquibancada','Mosaico','Convivencia','Tendas','Travessias','Patios','Rotatoria'].includes(g))}
  })
  $('ramp').hidden=id!==2;$('key').hidden=id===2||id===1
  $('stats').innerText=id===2?'Altitude do solo · EGM2008':cfg.area.toFixed(1).replace('.',',')+' ha  /  '+blocks.length+' volumes'
@@ -119,7 +119,6 @@ function init(gltf){
   if(g==='Lagos')obj.material.color.set('#3ea3b9')
   if(g==='Relevo')obj.material.color.set('#bfceb9')
   if(g==='Vias')obj.material.color.set('#798f93')
-  if(g==='Acessos')obj.material.color.set('#e1e6e1')
   if(g==='Estacionamentos')obj.material.color.set('#9baba8')
   obj.original=obj.material
  })
