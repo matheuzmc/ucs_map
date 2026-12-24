@@ -26,7 +26,11 @@ def post_mesh(x,y,z,r,h):
  m.apply_transform(tm.transformations.rotation_matrix(np.pi/2,[1,0,0]))
  m.apply_translation([x,y+h/2,z]);return m
 save('Arquibancada','Arquibancada',[m for j,g in enumerate(steps) for m in slab(g,-.15,.64+j*.32)],'#ECD8B9')
-save('Pieres','Pieres',slab(pier,.37,1.02,wz[2])+slab(pier2,.37,.99,wz[1]),'#BB875E')
+# A extremidade da plataforma da praça é coberta na vista aérea.
+abrigo=[roof(plataforma,wz[1]+4,1.3,.22)]
+for p in np.array(plataforma.buffer(-1.5,join_style=2).exterior.coords)[:-1]:
+ abrigo.append(post_mesh(*xyz(p.reshape(1,2),np.array([wz[1]+.6]))[0],.18,3.45))
+save('Pieres','Pieres',abrigo+slab(pier,.37,1.02,wz[2])+slab(pier2,.37,.99,wz[1])+slab(pier3,.37,.94,wz[0]),'#BB875E')
 save('Convivencia','Convivencia',[roof(roof14,meta['UCS_14']['anchor'][1]+799.98,4.3,.7)],'#C48451')
 save('Tendas','Tendas',[roof(pg,meta['UCS_11']['anchor'][1]+799.98,3.5,.08) for pg in roof11],'#FFF4DC')
 spans=[];supports=[]
@@ -40,15 +44,15 @@ save('Pilares','Pilares',supports,'#697B75')
 # Simple masses sampled within the canopy zones, never individual surveyed trees
 rng=np.random.default_rng(1729)
 trunks=[];crowns=[[],[],[]]
-xx,yy=np.meshgrid(np.arange(-600,1435,20),np.arange(40,1755,20))
+xx,yy=np.meshgrid(np.arange(-600,1640,20),np.arange(40,1755,20))
 candidates=np.c_[xx.ravel(),yy.ravel()]+rng.uniform(-5,5,(xx.size,2))
 pts=candidates[sh.contains_xy(wood.buffer(-4),*candidates.T)]
-for x,y,z in xyz(pts,altitude(pts)):
+for x,y,sul in xyz(pts,altitude(pts)):
  rad=rng.uniform(3.2,6.1)
  ht=rng.uniform(4.4,7)
- trunks.append(post_mesh(x,y-.5,z,.32,ht))
+ trunks.append(post_mesh(x,y-.5,sul,.32,ht))
  canopy=tm.creation.icosphere(subdivisions=1)
- canopy.apply_scale([rad,rad*rng.uniform(.8,1.26),rad]);canopy.apply_translation([x,y+ht,z])
+ canopy.apply_scale([rad,rad*rng.uniform(.8,1.26),rad]);canopy.apply_translation([x,y+ht,sul])
  crowns[rng.integers(3)].append(canopy)
 save('Troncos','Troncos',trunks,'#927254')
 for j,c in enumerate(crowns):save('Copas'+str(j),'Copas',c,['#518976','#7D9F71','#639778'][j])
@@ -115,3 +119,76 @@ for j in range(6):
  estrela.append(tm.convex.convex_hull(xyz(pts,rot_z+np.array([.02,.02,.6,7.5]))))
 save('Rotatoria','Rotatoria',estrela,'#385C56')
 feature(rot,tipo='referencia',nome='Elemento radial da rotatória')
+
+# Revisão por setor. As linhas de telhado são aproximadas, sem levantamento de altura.
+leste_coberturas=[
+ telhado(70,'1294 179 1338 152 1382 224 1338 251',2.6),
+ telhado(70,'1339 151 1365 135 1390 176 1365 191',1.65),
+ telhado(71,'1354 253 1406 222 1458 306 1406 337',3.1),
+ telhado(72,'1457 386 1493 388 1491 452 1455 450',1.9),
+ telhado(73,'1495 514 1521 515 1521 548 1494 547',1.1)]
+save('CoberturasLeste','CoberturasLeste',leste_coberturas,'#CAD4D5')
+ceramica=[telhado(73,'1496 442 1521 442 1521 511 1495 511',1.7),
+          roof(blocks[73][2],nivel(74)-.03,2.1,.33),
+          roof(recorte(28,box(1217,589,1260,622)).convex_hull,nivel(28)-.02,2.7,.3),
+          telhado(28,'1221 611 1247 611 1246 652 1228 652',2),
+          telhado(39,'1013 1309 1036 1320 1051 1284 1031 1275',2.2)]
+for i in (32,33,34):
+ ceramica.append(roof(blocks[i-1][2].convex_hull,nivel(i)-.03,1.7,.26))
+save('Telhas','Telhas',ceramica,'#BD7957')
+alas=[
+ telhado(1,'120 240 161 245 151 349 110 345',1.8),
+ roof(blocks[1][2],nivel(2)-.02,2.3,.4),
+ telhado(3,'218 299 258 291 281 424 240 432',1.1),
+ telhado(9,'630 313 655 361 768 293 747 252',1.9),
+ telhado(9,'644 232 668 219 755 377 732 390',1.3),
+ telhado(15,'246 760 253 812 343 803 334 753',2.0),
+ telhado(15,'255 817 300 813 310 890 262 897',2.35),
+ telhado(17,'773 787 799 773 810 793 784 808',1.5),
+ telhado(18,'789 847 826 829 884 948 842 967',1.35),
+ telhado(24,'843 344 881 329 932 462 893 479',2.2),
+ telhado(35,'960 1041 986 1039 990 1159 961 1160',1.8),
+ telhado(36,'1033 1089 1076 1084 1086 1148 1041 1154',1.9),
+ telhado(37,'1042 1162 1044 1187 1098 1180 1095 1156',1.65),
+ telhado(42,'1025 1566 1084 1554 1100 1665 1049 1678',2.1),
+ telhado(43,'836 1674 837 1718 1023 1701 1015 1657',1.4),
+ telhado(49,'-340 456 -340 485 -253 481 -254 455',1.3),
+ telhado(61,'-190 379 -135 378 -134 446 -189 448',1.5)]
+for i,g,h in [(12,box(575,546,622,601),1.3),(12,box(535,550,573,590),.8),
+              (51,box(-444,353,-416,377),2.5),(51,box(-494,363,-478,398),1.55),
+              (43,box(849,1687,881,1703),3.1),(43,box(936,1680,965,1697),3.1),
+              (43,box(886,1674,928,1715),2.35),(68,box(431,409,545,469),.88)]:
+ alas+=slab(recorte(i,g),-.03,h,nivel(i))
+save('Telhados','Telhados',alas,'#D6DDDC')
+# Planos claros e escuros, marcas das cumeeiras e platibandas.
+frisos=[]
+for i in [8,12,15,18,21,22,25,29,30,35,43,48,50,51,52,63,68,69,72,73]:
+ g=blocks[i-1][2].buffer(-.45,join_style=2)
+ frisos+=slab(g.difference(g.buffer(-.8,join_style=2)),0,.55,nivel(i))
+save('Platibandas','Platibandas',frisos,'#96ACAE')
+surf('Areia',areia,'#E9D8AE',.19)
+surf('Saibro',saibro,'#C48968',.19)
+surf('Quadra',quadra,'#779697',.19)
+surf('Canteiros',canteiros,'#92B480',.22)
+surf('Calcadas',roads.buffer(3.1).difference(merge([roads,footprints,wet,secondary,parking])),'#DEDCD3',.28)
+surf('EixoGraziotin',strip(east,.72,True).intersection(roads).difference(merge([Point(x,y).buffer(r+w/2) for x,y,r,w in circles])),'#F5E4AC',.5)
+# Cercamento esquemático, redes e balizas. As posições seguem as quadras, não um cadastro.
+grades=[]
+for g in [saibro,quadra]:
+ for p in np.array(g.exterior.segmentize(10).coords)[:-1]:
+  q=p.reshape(1,2)
+  grades.append(post_mesh(*xyz(q,altitude(q))[0],.095,2.55))
+ grades+=slab(g.boundary.buffer(.18),2.35,2.5)
+grades+=slab(strip('1236 332 1272 332',.42),.22,1.15)
+for y in (412,627):
+ pontos=np.array([[1093,y],[1109,y]])
+ cota=altitude(pontos)
+ for pt in xyz(pontos,cota):
+  grades.append(post_mesh(*pt,.14,2.62))
+ grades+=slab(box(1093,y-.28,1109,y+.28),2.46,2.63)
+save('Balizas','Balizas',grades,'#FFFDF0')
+for g,n in [(pier3,'Píer do lago menor'),(canteiros,'Canteiros dos estacionamentos'),
+            (arco,'Rua 44 05 27 • trecho norte'),(retorno,'Caminho de retorno pelo bosque'),
+            (ramal,'Acesso de Grandes Animais'),(patio_vet,'Pátio de Grandes Animais'),
+            (Point(1304,538),'Praça do Lago')]:
+ feature(g,tipo='detalhe',nome=n)

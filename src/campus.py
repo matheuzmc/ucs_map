@@ -268,3 +268,122 @@ from revisao_maps import revisar
 walks,paths,secondary,parking,sports,mark,wood,paint,paving=revisar(
     blocks,add,replace,poly,strip,merge,walks,paths,secondary,parking,
     sports,mark,wood,paint,boundary,water,roads)
+
+# Segunda leitura de Mapa e Satélite. A Graziotin passa dentro do novo
+# limite. A via mais larga segue para leste, o caminho fino volta ao lago.
+boundary_anterior=boundary
+rua_leste='1255 177 1369 108 1444 63 1475 53 1511 63 1554 100 1578 141 1588 209 1592 262 1602 289'
+trilha='1602 289 1606 319 1622 361 1628 404 1620 447 1590 521 1564 558 1518 595 1482 635 1462 645 1429 641 1387 620'
+arco=smooth(rua_leste)
+retorno=smooth(trilha)
+leste=Polygon([*arco.coords,*list(retorno.coords)[1:],(1363,606),(1407,475),(1394,407),(1227,173)])
+boundary=merge([boundary,leste.buffer(7),arco.buffer(10)])
+assert boundary.geom_type=='Polygon' and not boundary.interiors
+roads=merge([roads,arco.buffer(4.5),strip('1210 109 1255 177 1320 271 1368 348 1407 402 1425 451 1427 490 1418 537 1375 658',14,True)])
+ramal=strip('1427 491 1478 491 1478 458',10)
+secondary=merge([secondary,ramal,strip('1370 675 1382 688 1363 727',7),
+                 strip('1283 216 1301 205',8),strip('1343 307 1374 287',7)])
+# Contornos identificados no mapa, ajustados à direção das cumeeiras.
+add('Pavilhão leste • norte',10,'1293 178 1366 133 1392 176 1365 193 1384 224 1337 252')
+add('Pavilhão leste • sul',10,'1353 253 1406 221 1459 306 1406 338')
+add('Clínica Veterinária de Grandes Animais',7,'1456 385 1494 387 1492 453 1454 451')
+add('Instituto Hospitalar Veterinário • Grandes Animais • Bloco 47/56',6,
+    '1495 440 1522 440 1522 493 1539 494 1539 520 1522 521 1522 549 1493 548')
+add('Anexo ao sul do setor de Grandes Animais',5,'1448 572 1473 571 1474 602 1448 603')
+add('Cobertura junto ao pátio veterinário',3,box(1463,539,1490,545))
+add('Restaurante Universitário • ala norte',5,'767 767 791 754 800 769 776 782')
+add('Apoio junto ao estacionamento central',3,box(779,719,789,744))
+add('HG • cobertura junto à entrada leste',4,box(-322,489,-291,499))
+def renomear(i,nome):
+ blocks[i-1]=(nome,*blocks[i-1][1:])
+for i,nome in {
+ 3:'Bloco E',8:'Pavilhão ao norte do UCS Cinema',16:'Decake • Confeitaria e Cafeteria',
+ 17:'Restaurante Universitário',18:'Bloco D',20:'Alas entre os blocos C, D e V',
+ 28:'Nexus Vet • Reabilitação Animal',29:'Bloco 46 • Faculdade de Veterinária',
+ 30:'Bloco 46 • Instituto Hospitalar Veterinário',68:'UCS Cinema',
+ 69:'Edifício junto ao TecnoUCS'}.items():renomear(i,nome)
+# A imagem mostra a ponta sul do teatro mais larga e o volume junto
+# ao lago com recortes na fachada a oeste.
+replace(15,poly('244 758 296 750 297 757 335 751 345 807 301 814 311 891 261 898 251 837 255 835'))
+replace(28,poly('1220 589 1242 589 1259 603 1255 619 1249 619 1253 639 1246 640 1246 653 1227 653 1227 643 1216 643 1216 626 1220 626'))
+# Recuo na cobertura do IHV do Bloco 46 e térreo do restaurante.
+replace(30,poly('1309 850 1333 856 1334 853 1357 861 1336 933 1290 924'))
+replace(17,poly('771 786 800 771 811 794 783 810'))
+footprints=merge([g for n,h,g in blocks])
+wet=merge(water)
+patio_vet=poly('1428 454 1494 454 1492 539 1462 539 1454 512 1425 506')
+patio_leste=poly('1259 180 1297 162 1341 252 1374 235 1384 242 1357 262 1376 291 1346 317')
+patio_zoo=poly('1198 942 1237 882 1310 774 1344 786 1287 941')
+patio_sul=south_area(poly('346 377 466 371 462 452 346 455'))
+paving=merge([paving,patio_vet,patio_leste,patio_zoo,patio_sul,
+              poly('-554 477 -344 469 -245 480 -243 509 -530 521'),
+              poly('200 294 295 279 298 296 233 312'),
+              poly('613 331 640 329 676 389 645 392')]).intersection(boundary).difference(merge([wet,footprints,roads,track]))
+parking=merge([parking,box(1478,461,1493,538),poly('1354 688 1393 702 1413 750 1360 760 1329 733'),
+               poly('1220 922 1296 826 1306 834 1284 919'),
+               poly('838 1093 908 1083 911 1134 839 1134'),
+               box(386,369,503,416),box(362,280,427,370),
+               box(-13,240,54,366)]).difference(merge([footprints.buffer(2),roads,wet,plaza]))
+# Faixas vegetadas, ligações de pedestres e trechos cobertos reconhecíveis.
+canteiros=merge([box(736,476,741,685),box(777,478,782,671),box(807,473,812,653),
+                 strip('428 270 436 313 451 338',6),strip('287 719 405 712',4)])
+canteiros=canteiros.intersection(parking).difference(secondary.buffer(1))
+parking=parking.difference(canteiros)
+paving=paving.difference(parking)
+walks.extend(strip(t,w).difference(footprints) for t,w in [
+ ('393 405 399 422 414 445 427 459',6),('282 390 330 376',6),
+ ('348 450 374 473',8),('516 349 565 346 616 346 643 338',9),
+ ('831 448 855 434 880 426',8),('683 780 744 820',10),
+ ('842 1072 889 1069 913 1064 932 1051',6),('949 1128 963 1128',7)])
+paths=paths.difference(box(1302,419,1418,549))
+paths=merge([paths,*walks,retorno.buffer(2.5),*[strip(t,w) for t,w in [
+ ('1404 568 1450 578',4),('1385 618 1446 622 1460 602',4),
+ ('1420 447 1397 458 1358 456 1315 454 1250 454 1221 463 1202 578 1219 601',5),
+ ('1251 646 1358 650 1372 633 1396 555 1393 534 1378 496 1365 455',5),
+ ('1047 307 1081 297 1131 303 1180 337 1196 377 1191 615 1172 680 1143 708 1090 728 1053 714 1003 676 997 415 1008 362',5),
+ ('1175 717 1216 763 1263 780 1307 765 1332 719',4),
+ ('1061 822 1077 806 1136 774 1165 797 1197 860 1174 891 1205 923',4),
+ ('1217 901 1254 854 1297 829 1331 815',5),('1064 824 1064 864 1128 865 1158 864 1187 882',4),
+ ('1363 897 1386 821 1400 761 1375 736',4),
+ ('928 1162 967 1177 1007 1192 1049 1193 1067 1207',5),
+ ('877 1226 901 1196 926 1155',5),('829 1616 910 1652 958 1655 1014 1648 1044 1634',6),
+ ('815 1032 817 1134 819 1231 827 1366 827 1511 830 1649',5),
+ ('742 917 734 901 741 879 736 846 767 822',4),
+ ('503 825 522 813 563 803 590 779 605 769',4),
+ ('319 797 369 734 432 696 473 662',5),
+ ('-544 482 -467 479 -452 464 -413 479 -343 478 -305 502 -233 494',6),
+ ('-251 411 -229 422 -218 478 -179 492 -138 488 -117 469',4),
+ ('-132 452 -116 433 -105 381 -67 365',4),
+ ('-51 410 -43 481 30 472',5)]]]).difference(merge([wet,track,footprints])).intersection(boundary)
+secondary=secondary.difference(merge([wet,footprints.buffer(.4)]))
+# A quadra de areia é uma só. As duas superfícies contíguas têm tons distintos.
+areia=poly('1234 260 1265 228 1309 281 1278 295 1240 294')
+saibro=box(1236,297,1272,368)
+quadra=box(1245,371,1294,452)
+esportes_leste=merge([areia,saibro,quadra])
+sports=merge([sports.difference(box(1201,177,1333,456)),esportes_leste])
+mark=merge([mark.difference(box(1201,177,1333,456)),
+            saibro.buffer(-4,join_style=2).boundary.buffer(.48),
+            box(1241,313,1267,351).boundary.buffer(.46),strip('1237 332 1271 332',1),
+            strip('1254 313 1254 351',.7),box(1250,376,1289,447).boundary.buffer(.5),
+            strip('1250 411 1289 411',1),ring(1269,411,8,.9),
+            strip('1244 243 1285 289',1),strip('1232 270 1282 250',.8)]).intersection(merge([sports,track]))
+# Margem do lago pequeno e plataforma estreita visível na ponta sul.
+plataforma=box(1289,572,1312,589)
+pier2=merge([pier2,plataforma])
+pier3=merge([strip('509 822 513 800',4),Point(513,799).buffer(4,quad_segs=2)])
+crossings=merge([crossings,*[affinity.rotate(merge([box(x-8,y+i*1.9-5,x+8,y+i*1.9-4) for i in range(6)]),a,origin=(x,y))
+ for x,y,a in [(1423,503,12),(1162,77,116),(1278,211,146),(1318,267,146),(122,565,-24),(211,756,-4),(-19,504,90),(70,436,0),(-592,498,0),(997,170,65),(1377,649,19)]]]).intersection(roads)
+baias=[]
+for x,y,n,a in [(1485,469,13,0),(1376,706,7,26),(1401,728,5,24),(1279,857,11,31),
+                (867,1126,9,-90),(842,1100,6,0),(12,248,21,1),(39,250,20,3),
+                (378,314,12,-12),(407,355,13,-102),(410,387,15,-102),(418,414,15,-102)]:
+ for j in range(n):
+  baias.append(affinity.rotate(box(x-5,y+5.4*j,x+5,y+5.4*j+.5),a,origin=(x,y)))
+paint=merge([paint,*baias]).intersection(parking).difference(secondary.buffer(.8))
+wood=merge([wood,leste.difference(merge([box(1424,445,1507,556),box(1384,535,1495,625),patio_leste])),
+            poly('1191 118 1248 134 1282 185 1247 215 1217 207'),
+            poly('1308 299 1376 358 1415 430 1396 455 1358 426'),
+            poly('1009 710 1101 744 1158 707 1146 759 1081 794 1001 772'),
+            poly('531 608 677 634 676 702 581 757 480 694')])
+wood=wood.intersection(boundary.buffer(-6)).difference(merge([footprints,roads,secondary,parking,sports,track,plaza,paths,wet,paving,pier3]).buffer(5)).buffer(-2).buffer(2).simplify(1)

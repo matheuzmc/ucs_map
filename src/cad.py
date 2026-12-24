@@ -22,11 +22,11 @@ for shape,lay in [(boundary,'PERIMETRO'),(roads,'VIAS'),(secondary,'ACESSOS'),(p
   for r in [g.exterior,*g.interiors]:
    draw(utm(np.array(r.segmentize(10).coords)[:-1]),lay)
 for a,h in zip(water,wz):draw(utm(np.array(a.exterior.coords)[:-1],h),'LAGOS')
-for g,lay,dz in [(plaza,'PRACA',.31),(pool,'PISCINA',.52),(wood,'BOSQUES',.12),(merge(walks),'PASSARELAS',3.82),(pier,'PIER',1.02),(pier2,'PIER',.99),(crossings,'TRAVESSIAS',.54),*[(st,'DEGRAUS',.64+.32*j) for j,st in enumerate(steps)]]:
+for g,lay,dz in [(plaza,'PRACA',.31),(pool,'PISCINA',.52),(wood,'BOSQUES',.12),(merge(walks),'PASSARELAS',3.82),(pier,'PIER',1.02),(pier2,'PIER',.99),(pier3,'PIER',.94),(canteiros,'BOSQUES',.20),(crossings,'TRAVESSIAS',.54),*[(st,'DEGRAUS',.64+.32*j) for j,st in enumerate(steps)]]:
  for part in polys(g):
   for r in [part.exterior,*part.interiors]:
    pts=utm(np.array(r.segmentize(10).coords)[:-1]);pts[:,2]+=dz
-   if lay=='PIER':pts[:,2]=(wz[2] if g is pier else wz[1])+dz
+   if lay=='PIER':pts[:,2]=(wz[2] if g is pier else wz[1] if g is pier2 else wz[0])+dz
    draw(pts,lay)
 c=np.array(lines).reshape(-1,2,3)
 for lev in np.unique(c[:,0,1]):

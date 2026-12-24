@@ -21,7 +21,9 @@ def xyz(p,z):
 dat=np.load('fabdem-ucs.npy',allow_pickle=False)
 def raw(p):
  x,y=p.T
- return map_coordinates(dat,[( -29-(lat-(y-y0)*sy/110839))*3600-565, (lon+(x-x0)*360*s/2**26+52)*3600-3025],order=1,output=float)
+ indices=[(-29-(lat-(y-y0)*sy/110839))*3600-565, (lon+(x-x0)*360*s/2**26+52)*3600-3025]
+ assert all(np.all((v>=0)&(v<=n-1)) for v,n in zip(indices,dat.shape)), "Fora da janela FABDEM"
+ return map_coordinates(dat,indices,order=1,output=float)
 wz=[np.median(raw(np.array(g.exterior.coords))) for g in water]
 def altitude(p):
  z=raw(p)
@@ -82,8 +84,9 @@ z=altitude(p)
 v=xyz(p,z)
 print('z',z.min(),z.max(),'area ha',boundary.area*sx*sy/10000,'lagos',wz)
 save('Relevo','Relevo',[tm.Trimesh(v,f,process=False)],'#C9D2BF')
-side=skirt(v,sides(f),-15.)
-base=v.copy();base[:,1]=-15
+fundo=5*math.floor((v[:,1].min()-3)/5)
+side=skirt(v,sides(f),fundo)
+base=v.copy();base[:,1]=fundo
 save('Base','Base',[side,tm.Trimesh(base,f[:,::-1],process=False)],'#93A49A')
 feature(boundary,tipo='limite',nome='UCS e Hospital Geral')
 feature(chapel,tipo='referencia',nome='Capela Ecumênica • localização aproximada')
@@ -121,13 +124,13 @@ for i,(name,h,g) in enumerate(blocks,1):
  anchor=xyz(q,np.array([top]))[0].round(2).tolist()
  save(obj,'Edificacoes',[mesh],'#FFF9EA',name_pt=name,height=h,alt=round(ground,2),anchor=anchor,area=round(g.area*sx*sy))
  feature(g,tipo='edificacao',nome=name,id=obj,altura_est_m=h,solo_aprox_m=round(ground,2))
-exec(Path("detalhes.py").read_text())
+exec(compile(Path("detalhes.py").read_text(),"detalhes.py","exec"),globals().copy())
 feature(roads.intersection(boundary),tipo='vias',nome='Contorno viário')
 feature(secondary.intersection(boundary),tipo='vias',nome='Acessos internos')
 feature(sports.intersection(boundary),tipo='esporte',nome='Áreas esportivas')
 (out/'implantacao.geojson').write_text(json.dumps(dict(type='FeatureCollection',features=geo),ensure_ascii=False))
 credits='FABDEM V1-2 • Hawker et al. • https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn • CC BY-NC-SA 4.0 • '+open('readme.txt').read().split('the below statements, as per the requirment of the original license.')[1].split('The original license')[0].strip()
-config=dict(chapel=xyz(np.array(chapel.coords),altitude(np.array(chapel.coords)))[0].tolist(),meta=meta,sx=sx,sy=sy,lat=lat,lon=lon,step=s*360/2**26,area=boundary.area*sx*sy/10000,lo=z.min(),hi=z.max(),credits=credits)
+config=dict(lake=xyz(np.array([[1304,538]]),np.array([wz[1]]))[0].tolist(),chapel=xyz(np.array(chapel.coords),altitude(np.array(chapel.coords)))[0].tolist(),meta=meta,sx=sx,sy=sy,lat=lat,lon=lon,step=s*360/2**26,area=boundary.area*sx*sy/10000,lo=z.min(),hi=z.max(),credits=credits)
 def post(tree):
  tree['asset']['copyright']=credits
  tree['scenes'][0]['extras']=dict(lat=lat,lon=lon,altitude_origin=800,axes='X east, Y up, Z south',license='CC BY-NC-SA 4.0')

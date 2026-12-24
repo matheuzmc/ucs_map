@@ -20,9 +20,12 @@ function makeTag(text,pos,limit=0){
  const tag=document.createElement('div');tag.className='tag';tag.innerText=text;$('labels').appendChild(tag);marks.push({tag,point:v(...pos),limit})
 }
 function paintAltitude(){
+ const min=Math.floor(cfg.lo),max=Math.ceil(cfg.hi)
+ const ticks=document.querySelectorAll('#ramp span')
+ ;[min,Math.round((min+max)/2),max].forEach((val,i)=>ticks[i].textContent=val+' m')
  let colors=['#25798b','#7ab5a2','#ccd697','#e1b577','#af6051'].map(x=>new T.Color(x)),g=terrain.geometry,p=g.attributes.position,a=[]
  for(let i=0;i<p.count;i++){
-  let k=T.MathUtils.clamp((p.getY(i)+800-789)/47*4,0,3.9999),j=Math.floor(k)
+  let k=T.MathUtils.clamp((p.getY(i)+800-min)/(max-min)*4,0,3.9999),j=Math.floor(k)
   a.push(...colors[j].clone().lerp(colors[j+1],k-j).toArray())
  }
  g.setAttribute('color',new T.Float32BufferAttribute(a,3))
@@ -107,8 +110,8 @@ function init(gltf){
    const edges=new T.LineSegments(new T.EdgesGeometry(obj.geometry,28),edgeMat)
    obj.add(edges)
   }
-  if(['Coberturas','FaixasTelhado','Reitoria','Rotatoria','Base','Copas','Tendas','Convivencia','Passarelas','Arquibancada','Pieres'].includes(g))obj.material.flatShading=true
-  if(['Coberturas','Reitoria','Rotatoria','Copas','Troncos','Passarelas','Convivencia','Tendas'].includes(g))obj.castShadow=true
+  if(['Telhados','Telhas','Platibandas','CoberturasLeste','Balizas','Coberturas','FaixasTelhado','Reitoria','Rotatoria','Base','Copas','Tendas','Convivencia','Passarelas','Arquibancada','Pieres'].includes(g))obj.material.flatShading=true
+  if(['Telhados','Telhas','Platibandas','CoberturasLeste','Balizas','Coberturas','Reitoria','Rotatoria','Copas','Troncos','Passarelas','Convivencia','Tendas'].includes(g))obj.castShadow=true
   if(['Tendas','Convivencia','Passarelas','Pieres','Arquibancada'].includes(g)){
    obj.add(new T.LineSegments(new T.EdgesGeometry(obj.geometry,29),new T.LineBasicMaterial({color:0x234446,transparent:true,opacity:.42})))
   }
@@ -142,17 +145,23 @@ function init(gltf){
    if(n===35){a[0]+=5;a[2]-=14}
    makeTag(t,a,zoom)
  }
- makeTag('Pavilhão',cfg.meta.UCS_67.anchor,1.5)
+ // Os nomes seguem os IDs estáveis mesmo quando muda o uso atribuído ao volume.
+ makeTag('Praça do Lago',cfg.lake)
  makeTag('Capela Ecumênica',cfg.chapel,1.55)
- for(const [i,name,limit] of [[21,'Bloco C',1.42],[12,'Biblioteca Central',0],[15,'UCS Teatro',0],[9,'Bloco J',0],[20,'Bloco D',0],[26,'Bloco 71',0],[23,'Bloco 70',1.45],[4,'Bloco F',1.38],[14,'Convivência',1.45],[1,'Bloco H',1.65],[27,'Academia',1.7],[19,'Bloco V',1.7],[30,'Veterinária',1.65],[8,'UCS Cinema',1.9],[25,'Bloco 58',1.75]]){
-  let k=Object.keys(cfg.meta).find(k=>cfg.meta[k].name_pt?.startsWith(name==='Convivência'?'Centro de Convivência':name==='Veterinária'?'Bloco 46':name))
-  if(k)makeTag(name,cfg.meta[k].anchor,limit)
- }
- makeTag('Praça do Lago',cfg.meta.UCS_28.anchor)
+ for(const [id,name,limit] of [
+  [72,'Clínica de Grandes Animais',0],[73,'IHV · Bloco 47/56',1.2],
+  [21,'Bloco C',1.42],[12,'Biblioteca Central',0],[15,'UCS Teatro',0],[9,'Bloco J',0],
+  [18,'Bloco D',0],[25,'Bloco 71',0],[23,'Bloco 70',1.45],[4,'Bloco F',1.38],
+  [14,'Convivência',1.45],[1,'Bloco H',1.65],[3,'Bloco E',1.6],[26,'Academia',1.7],
+  [19,'Bloco V',1.7],[29,'Veterinária · Bloco 46',1.25],[30,'IHV · Bloco 46',2.1],
+  [68,'UCS Cinema',1.9],[24,'Bloco 58',1.75],[28,'Nexus Vet',1.6],[34,'Zoológico',1.55],
+  [70,'Pavilhão leste · norte',1.5],[71,'Pavilhão leste · sul',1.8],[67,'Pavilhão',1.5],
+  [17,'Restaurante Universitário',2.1],[16,'Decake',1.65],[69,'TecnoUCS · entorno',1.85]
+ ])makeTag(name,cfg.meta['UCS_'+String(id).padStart(2,'0')].anchor,limit)
  makeTag('Espelho d’água',[(260-730)*cfg.sx,34,(488-536)*cfg.sy],2.05)
  makeTag('Píer',[(1238-730)*cfg.sx,-2,(708-536)*cfg.sy],2.05)
  makeTag('Central de Atendimento',cfg.meta.UCS_11.anchor,2.4)
- makeTag('Campo de futebol',[(1091-730)*cfg.sx,-1,(524-536)*cfg.sy],1.55)
+ makeTag('Campo de futebol',[(1101-730)*cfg.sx,-1,(519-536)*cfg.sy],1.55)
  function size(){r.setSize(innerWidth,innerHeight);fit(viewPlan);clearHit()}
  addEventListener('resize',size);size()
  $('info').onclick=()=>$('about').showModal();$('close').onclick=()=>$('about').close();$('credits').textContent=cfg.credits

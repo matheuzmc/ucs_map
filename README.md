@@ -24,3 +24,5 @@ Use o nome devolvido por `list_projects` se o caminho mudar. O índice em `.cach
 O uso dos dados de relevo e do modelo segue a licença CC BY-NC-SA 4.0. Consulte `src/LEIA-ME.txt` para fontes, precisão e créditos.
 
 A [revisão com o Google Maps](docs/revisao-maps.md) descreve as referências por setor e as hipóteses usadas para os três volumes adicionais.
+
+A [conferência posterior por setor](docs/conferencia-setores.md) documenta a extensão leste, os 78 volumes, as 455 amostras de altitude e as referências de cada revisão.

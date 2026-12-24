@@ -12,16 +12,16 @@ o solo, inclusive nas projeções dos blocos. A barra de escala corresponde
 ao plano da tela. Para medir em planta, use a vista de cima.
 
 Arquivos
-• UCS.blend contém os objetos editáveis, em nove coleções, para Blender 4.3 ou superior.
-• UCS.glb inclui 69 volumes e as superfícies organizadas por tema.
+• UCS.blend contém os objetos editáveis, em dez coleções, para Blender 4.3 ou superior.
+• UCS.glb inclui 78 volumes e as superfícies organizadas por tema.
   Os nomes aparecem em name_pt e as alturas estimadas, em height.
 • UCS-esqueleto.dxf contém linhas 3D georreferenciadas das edificações,
   do sistema viário, dos lagos e das áreas esportivas, além das curvas de
   nível de 5 m. Para abrir em CAD, enquadre todas as entidades.
 • implantacao.geojson usa WGS 84, na ordem longitude, latitude.
-• altitudes.csv contém 417 amostras originais de FABDEM dentro do limite.
+• altitudes.csv contém 455 amostras originais de FABDEM dentro do limite.
   O arquivo usa ponto decimal. As duas colunas finais são posições locais do GLB.
-• As imagens PNG mostram o modelo em três vistas gerais e seis detalhes.
+• As imagens PNG mostram o modelo em três vistas gerais e sete detalhes.
 
 Detalhes da revisão
 Na revisão inicial, a camada Satélite do Google Maps não carregou.
@@ -33,9 +33,23 @@ CNES / Airbus e Maxar Technologies. O crédito não data a captura.
 Não foi possível estabelecer qual mosaico é mais recente em cada área.
 As imagens serviram para comparação visual e não estão embutidas.
 
-• A revisão com o Maps acrescenta os volumes UCS_67 junto ao Bloco 70,
-  UCS_68 entre o cinema e a Central de Atendimento e UCS_69 a oeste
-  do TecnoUCS. Os nomes são descritivos. As alturas adotadas de 11, 7
+• A conferência seguinte usou Mapa e Satélite do Google Maps nos setores
+  do campus, incluindo o HG e o contorno sul. A captura adicional mostrou
+  o setor a leste da Rua Ernesto Graziotin. A extensão segue o início da
+  Rua 44 05 27 e o caminho de retorno junto à mata. Os volumes UCS_70 a
+  UCS_75 representam dois pavilhões, a Clínica de Grandes Animais, o
+  Instituto Hospitalar Veterinário (Bloco 47/56), um anexo e uma cobertura.
+  O uso dos pavilhões não foi confirmado. A divisão física entre clínica e
+  instituto é aproximada. O conjunto do Bloco 46 permanece ao sul dos lagos.
+  Os volumes UCS_76 a UCS_78 ficam junto ao restaurante, ao estacionamento
+  central e à entrada leste do HG. A maquete mostra canteiros, marcações,
+  platibandas, telhados, quadras e o píer do lago menor. Esses elementos
+  têm formas e alturas ilustrativas. As 417 amostras anteriores de terreno
+  foram preservadas e há 38 adicionais. Consulte docs/conferencia-setores.md
+  no código do projeto para as referências por área e por versão.
+
+• A primeira revisão com o Maps acrescentou os volumes UCS_67 junto ao Bloco 70,
+  UCS_68 na frente curva do Cinema e UCS_69 junto ao marcador TecnoUCS. Os nomes são descritivos. As alturas adotadas de 11, 7
   e 12 m até o plano principal da cobertura são estimativas gráficas.
   O perfil das coberturas foi simplificado. A projeção vista de cima
   pode divergir da implantação no solo por causa do ângulo da imagem.
@@ -62,7 +76,7 @@ As imagens serviram para comparação visual e não estão embutidas.
   e os demais detalhes volumétricos ficam no Blender, no GLB e no HTML.
 
 Limite e precisão
-A maquete detalhada cobre 35,4 ha.
+A maquete detalhada cobre 38,4 ha.
 Ao sul, a extensão acompanha a Rua Francisco Getúlio Vargas, o contorno
 do Bloco S e a Rua Quirino Bocaiúva até a rotatória da Rua Osmar Alves
 da Rosa. Inclui CETEC, Bloco B, Galpão Crioulo, Bloco A e Bloco Anatômico.
@@ -75,8 +89,8 @@ As quadras residenciais e comerciais próximas ficam fora do recorte.
 Os limites são interpretativos. Os nomes das alas e anexos sem identificação
 nas imagens são descritivos e não confirmam o uso dos imóveis.
 
-As três capturas fornecidas foram alinhadas em uma única referência espacial.
-As duas extensões foram ajustadas por feições comuns, incluindo o Bloco H,
+As três capturas iniciais foram alinhadas em uma única referência espacial.
+As duas extensões iniciais foram ajustadas por feições comuns, incluindo o Bloco H,
 as rotatórias e os blocos C e D, com conferência visual em Esri World Imagery.
 O georreferenciamento do primeiro recorte foi mantido. Ele usa os marcadores
 da UCS, do Bloco 71 e do UCS Teatro consultados no Google Maps. Os três pontos caem
@@ -88,7 +102,7 @@ estimativas em relação à cota central do solo. O esqueleto representa o
 contorno externo dos volumes. Não há projeto estrutural de pilares ou vigas.
 
 Relevo
-O terreno varia de aproximadamente 789 a 836 m. Não há exagero vertical.
+O terreno varia de aproximadamente 778 a 835 m. Não há exagero vertical.
 O FABDEM V1-2 estima o solo removendo vieses de vegetação e construções do
 Copernicus GLO-30. A grade de 1 segundo de arco equivale aqui a cerca de
 27 × 31 m. A malha foi interpolada bilinearmente e triangulada. Cada lago
