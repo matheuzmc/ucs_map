@@ -13,6 +13,8 @@ for obj in list(sc.objects):
  if n in ['Copas0','Copas1','Copas2','Bosques','Troncos']:group='07 · Arborização'
  elif n in ['Praca','Fonte','Arquibancada','Mosaico','Pieres','Convivencia','Tendas']:group='08 · Praças e píeres'
  elif n in ['Passarelas','Pilares']:group='09 · Passarelas'
+ elif n in ['UCS_67','UCS_68','UCS_69','Coberturas','FaixasTelhado']:group='01 · Campus'
+ elif n=='Reitoria':group='02 · CETEC e Bloco S'
  elif n=='UCS_66':group='03 · HG e Centro Clínico'
  elif n.startswith('UCS_'):
   k=int(n.split('_')[1]);group='01 · Campus' if k<=34 and k!=22 else ('02 · CETEC e Bloco S' if k<48 else '03 · HG e Centro Clínico')

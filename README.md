@@ -22,3 +22,5 @@ Use o nome devolvido por `list_projects` se o caminho mudar. O índice em `.cach
 4. Use `npm test` na raiz do repositório para testar a interface offline e atualizar as imagens. O teste usa Chromium em `/usr/bin/chromium`.
 
 O uso dos dados de relevo e do modelo segue a licença CC BY-NC-SA 4.0. Consulte `src/LEIA-ME.txt` para fontes, precisão e créditos.
+
+A [revisão com o Google Maps](docs/revisao-maps.md) descreve as referências por setor e as hipóteses usadas para os três volumes adicionais.

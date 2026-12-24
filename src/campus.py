@@ -263,3 +263,8 @@ for y,x0,n in [(844,522,33),(877,497,43),(910,477,54),(735,242,21)]:
   stalls.append(strip(f'{xx} {y-5} {xx} {y+5}',.38))
 paint=merge(stalls).intersection(parking).difference(secondary.buffer(1))
 crossings=merge([affinity.rotate(merge([box(x-9,y+2*i-5,x+9,y+2*i-4) for i in range(6)]),a,origin=(x,y)) for x,y,a in [(68,422,0),(162,646,-24),(515,942,90),(810,1153,0),(811,1094,0),(210,728,-10),(-592,452,0),(1152,1062,0)]]).intersection(roads)
+
+from revisao_maps import revisar
+walks,paths,secondary,parking,sports,mark,wood,paint,paving=revisar(
+    blocks,add,replace,poly,strip,merge,walks,paths,secondary,parking,
+    sports,mark,wood,paint,boundary,water,roads)

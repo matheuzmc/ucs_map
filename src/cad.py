@@ -17,7 +17,7 @@ for a,h,g in blocks:
  draw(roof,'BLOCOS')
  draw(utm(np.array(g.exterior.segmentize(10).coords)[:-1]),'BLOCOS')
  for u,b in zip(roof,bot):msp.add_line(u,b,dxfattribs={'layer':'BLOCOS'})
-for shape,lay in [(boundary,'PERIMETRO'),(roads,'VIAS'),(secondary,'ACESSOS'),(paths,'CAMINHOS'),(parking,'PATIO'),(sports,'ESPORTE'),(track,'ESPORTE'),(mark,'ESPORTE')]:
+for shape,lay in [(boundary,'PERIMETRO'),(roads,'VIAS'),(secondary,'ACESSOS'),(paths,'CAMINHOS'),(parking,'PATIO'),(paving,'PATIO'),(sports,'ESPORTE'),(track,'ESPORTE'),(mark,'ESPORTE')]:
  for g in polys(shape.intersection(boundary)):
   for r in [g.exterior,*g.interiors]:
    draw(utm(np.array(r.segmentize(10).coords)[:-1]),lay)

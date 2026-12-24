@@ -13,7 +13,7 @@ ao plano da tela. Para medir em planta, use a vista de cima.
 
 Arquivos
 • UCS.blend contém os objetos editáveis, em nove coleções, para Blender 4.3 ou superior.
-• UCS.glb inclui 66 volumes e as superfícies organizadas por tema.
+• UCS.glb inclui 69 volumes e as superfícies organizadas por tema.
   Os nomes aparecem em name_pt e as alturas estimadas, em height.
 • UCS-esqueleto.dxf contém linhas 3D georreferenciadas das edificações,
   do sistema viário, dos lagos e das áreas esportivas, além das curvas de
@@ -21,15 +21,30 @@ Arquivos
 • implantacao.geojson usa WGS 84, na ordem longitude, latitude.
 • altitudes.csv contém 417 amostras originais de FABDEM dentro do limite.
   O arquivo usa ponto decimal. As duas colunas finais são posições locais do GLB.
-• As imagens PNG mostram o modelo em três vistas gerais e quatro detalhes.
+• As imagens PNG mostram o modelo em três vistas gerais e seis detalhes.
 
 Detalhes da revisão
-A camada Satélite do Google Maps não carregou na sessão de revisão.
-Os detalhes adicionais usam Esri World Imagery como referência visual,
-com imagens no nível 19 de zoom. Nenhuma fotografia aérea está embutida.
-A data de aquisição e o fornecedor de cada imagem não foram confirmados.
-Pode haver diferenças entre as épocas das imagens e a situação atual.
-A geometria e o número de elementos repetidos são ilustrativos.
+Na revisão inicial, a camada Satélite do Google Maps não carregou.
+A Esri World Imagery serviu como referência visual no nível 19 de zoom.
+Na revisão seguinte, a camada Satélite do Google Maps foi consultada
+diretamente, com rótulos desativados para conferir os contornos.
+Créditos exibidos pelo Maps na vista geral das imagens ©2026 Airbus,
+CNES / Airbus e Maxar Technologies. O crédito não data a captura.
+Não foi possível estabelecer qual mosaico é mais recente em cada área.
+As imagens serviram para comparação visual e não estão embutidas.
+
+• A revisão com o Maps acrescenta os volumes UCS_67 junto ao Bloco 70,
+  UCS_68 entre o cinema e a Central de Atendimento e UCS_69 a oeste
+  do TecnoUCS. Os nomes são descritivos. As alturas adotadas de 11, 7
+  e 12 m até o plano principal da cobertura são estimativas gráficas.
+  O perfil das coberturas foi simplificado. A projeção vista de cima
+  pode divergir da implantação no solo por causa do ângulo da imagem.
+• Foram revistos o restaurante, o Bloco V, os pátios, as passagens
+  cobertas e as vagas junto ao hospital. A maquete representa também
+  o elemento radial da rotatória e as faixas no telhado da academia.
+  Os detalhes elevados não integram a altura indicada ao clicar no bloco.
+  O DXF contém contornos e pátios. As coberturas volumétricas adicionais
+  aparecem na maquete, no GLB e no Blender.
 
 • Praça central e Convivência — espelho de água, piso radial, degraus
   curvos, cobertura de tendas e telhado elevado. Passagens entre os blocos

@@ -26,3 +26,11 @@ print('Areas')
 for x in g:
  n=x['properties'].get('nome','')
  if n.startswith(('CETEC','Bloco S','Bloco A','Hospital Geral','Bloco B','Centro Clínico UCS')):print(n,shape(x['geometry']).centroid,x['properties'].get('solo_aprox_m'))
+
+edificios={x['properties']['id']:shape(x['geometry']) for x in g if x['properties']['tipo']=='edificacao'}
+assert len(edificios)==69
+for key in ['UCS_16','UCS_19','UCS_67','UCS_68','UCS_69']:
+ footprint=edificios[key]
+ assert b.buffer(1e-8).covers(footprint)
+ assert all(footprint.intersection(other).area<1e-15 for name,other in edificios.items() if name!=key)
+assert {'Coberturas','Rotatoria','Reitoria','FaixasTelhado','Patios'} <= set(obj.geometry)

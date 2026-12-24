@@ -42,7 +42,7 @@ function switchMode(id){
    obj.material=id===0?obj.original:ghost;obj.castShadow=id===0;obj.children[1].visible=id===1
    obj.children[0].material.opacity=id===1?.98:.75
   }else if(g==='Base')obj.visible=id!==1
-  else if(g!=='Relevo'&&g!=='Lagos'){obj.visible=id===0||['Vias','Acessos'].includes(g)||(id===1&&['Pista','Linhas','Esportes','Passarelas','Pieres','Praca','Fonte','Arquibancada','Mosaico','Convivencia','Tendas','Travessias'].includes(g));if(g==='Acessos')obj.material.color.set(id===1?'#94a7a7':'#e1e6e1')}
+  else if(g!=='Relevo'&&g!=='Lagos'){obj.visible=id===0||['Vias','Acessos'].includes(g)||(id===1&&['Pista','Linhas','Esportes','Passarelas','Pieres','Praca','Fonte','Arquibancada','Mosaico','Convivencia','Tendas','Travessias','Patios','Rotatoria'].includes(g));if(g==='Acessos')obj.material.color.set(id===1?'#94a7a7':'#e1e6e1')}
  })
  $('ramp').hidden=id!==2;$('key').hidden=id===2||id===1
  $('stats').innerText=id===2?'Altitude do solo · EGM2008':cfg.area.toFixed(1).replace('.',',')+' ha  /  '+blocks.length+' volumes'
@@ -107,8 +107,8 @@ function init(gltf){
    const edges=new T.LineSegments(new T.EdgesGeometry(obj.geometry,28),edgeMat)
    obj.add(edges)
   }
-  if(['Base','Copas','Tendas','Convivencia','Passarelas','Arquibancada','Pieres'].includes(g))obj.material.flatShading=true
-  if(['Copas','Troncos','Passarelas','Convivencia','Tendas'].includes(g))obj.castShadow=true
+  if(['Coberturas','FaixasTelhado','Reitoria','Rotatoria','Base','Copas','Tendas','Convivencia','Passarelas','Arquibancada','Pieres'].includes(g))obj.material.flatShading=true
+  if(['Coberturas','Reitoria','Rotatoria','Copas','Troncos','Passarelas','Convivencia','Tendas'].includes(g))obj.castShadow=true
   if(['Tendas','Convivencia','Passarelas','Pieres','Arquibancada'].includes(g)){
    obj.add(new T.LineSegments(new T.EdgesGeometry(obj.geometry,29),new T.LineBasicMaterial({color:0x234446,transparent:true,opacity:.42})))
   }
@@ -142,6 +142,7 @@ function init(gltf){
    if(n===35){a[0]+=5;a[2]-=14}
    makeTag(t,a,zoom)
  }
+ makeTag('Pavilhão',cfg.meta.UCS_67.anchor,1.5)
  makeTag('Capela Ecumênica',cfg.chapel,1.55)
  for(const [i,name,limit] of [[21,'Bloco C',1.42],[12,'Biblioteca Central',0],[15,'UCS Teatro',0],[9,'Bloco J',0],[20,'Bloco D',0],[26,'Bloco 71',0],[23,'Bloco 70',1.45],[4,'Bloco F',1.38],[14,'Convivência',1.45],[1,'Bloco H',1.65],[27,'Academia',1.7],[19,'Bloco V',1.7],[30,'Veterinária',1.65],[8,'UCS Cinema',1.9],[25,'Bloco 58',1.75]]){
   let k=Object.keys(cfg.meta).find(k=>cfg.meta[k].name_pt?.startsWith(name==='Convivência'?'Centro de Convivência':name==='Veterinária'?'Bloco 46':name))

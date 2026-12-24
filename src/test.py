@@ -13,6 +13,7 @@ with sync_playwright() as pw:
  def save(n):
   p.wait_for_timeout(450)
   p.screenshot(path=str(output/(n+'.png')))
+ assert '69' in p.locator('#stats').inner_text()
  trees=p.locator('#trees')
  trees.click()
  assert trees.get_attribute('aria-pressed')=='false'
@@ -25,17 +26,20 @@ with sync_playwright() as pw:
  p.get_by_text('Altitude',exact=True).click();p.locator('#plan').click();save('Altitude');assert trees.is_disabled()
  p.mouse.click(730,470);print(p.locator('#probe').inner_text())
  p.locator('#home').click();p.get_by_text('Maquete',exact=True).click()
- p.mouse.move(0,0);p.set_viewport_size(dict(width=390,height=844));assert p.locator('canvas').bounding_box()['width']==390
- # Exporta os quatro detalhes com a mesma câmera da maquete, sem controles extras.
+ p.mouse.move(0,0);p.set_viewport_size(dict(width=390,height=844))
+ p.wait_for_function("document.querySelector('canvas').clientWidth===390")
+ assert p.locator('canvas').bounding_box()['width']==390
+ # Exporta os detalhes com a mesma câmera da maquete, sem controles extras.
  p.set_viewport_size(dict(width=1480,height=940))
+ p.wait_for_function("document.querySelector('canvas').clientWidth===1480")
  p.mouse.move(0,0)
- for name,x,y,zoom in [('Praca-central',715,410,5),('Hospital-Geral',306,428,3),('CETEC-Bloco-S',1140,651,4),('Lagos-e-pista',1110,385,4)]:
+ for name,x,y,zoom in [('Praca-central',715,410,5),('Hospital-Geral',306,428,3),('CETEC-Bloco-S',1140,651,4),('Lagos-e-pista',1110,385,4),('Pavilhoes',1042,242,6),('Estacionamento-sul',918,478,6)]:
   p.locator('#home').click()
   p.mouse.move(x,y)
   p.mouse.down(button='right')
   p.mouse.move(740,470,steps=4)
   p.mouse.up(button='right')
-  for i in range(zoom): p.locator('#plus').click()
+  p.locator('#plus').click(click_count=zoom)
   p.mouse.move(0,0)
   save(name)
  assert not errors,errors
